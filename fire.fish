@@ -33,19 +33,22 @@ BEGIN {
 
         if ((k == ">" || k == ".") && pow < 5) pow++
         if ((k == "<" || k == ",") && pow > 1) pow--
+        if (k == "p") paused = !paused
         split(colors[pow], col, " ")
 
-        for (x = 0; x < wide; x++) {
-            fire[tall, x] = rand() < 0.55
-            fire[tall+1, x] = fire[tall, x]   # needs 2 rows
-        }
-
-        for (y = 0; y < tall; y++) {
+        if (!paused) {
             for (x = 0; x < wide; x++) {
-                sum = fire[y+1, (x+wide-1) % wide] + fire[y+1, x] + fire[y+1, (x+1) % wide] + fire[y+2, x]
-                new = sum / 4 - rand() * cool[pow] / tall
-                if (new < 0) new = 0
-                fire[y, x] = new
+                fire[tall, x] = rand() < 0.55
+                fire[tall+1, x] = fire[tall, x]   # needs 2 rows
+            }
+
+            for (y = 0; y < tall; y++) {
+                for (x = 0; x < wide; x++) {
+                    sum = fire[y+1, (x+wide-1) % wide] + fire[y+1, x] + fire[y+1, (x+1) % wide] + fire[y+2, x]
+                    new = sum / 4 - rand() * cool[pow] / tall
+                    if (new < 0) new = 0
+                    fire[y, x] = new
+                }
             }
         }
 
