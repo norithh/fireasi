@@ -1,9 +1,7 @@
 # fire
 
 A fire animation that runs in your terminal.
-It's one fish script with awk doing the work.
 
-Made for a Hack Club program.
 
 ![demo](demo.gif)
 
