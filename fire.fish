@@ -34,6 +34,9 @@ BEGIN {
         if ((k == ">" || k == ".") && pow < 5) pow++
         if ((k == "<" || k == ",") && pow > 1) pow--
         if (k == "p") paused = !paused
+        if (k == "a") wind = 1
+        if (k == "d") wind = -1
+        if (k == "s") wind = 0
         split(colors[pow], col, " ")
 
         if (!paused) {
@@ -44,7 +47,8 @@ BEGIN {
 
             for (y = 0; y < tall; y++) {
                 for (x = 0; x < wide; x++) {
-                    sum = fire[y+1, (x+wide-1) % wide] + fire[y+1, x] + fire[y+1, (x+1) % wide] + fire[y+2, x]
+                    c = x + wind + wide
+                    sum = fire[y+1, (c-1) % wide] + fire[y+1, c % wide] + fire[y+1, (c+1) % wide] + fire[y+2, c % wide]
                     new = sum / 4 - rand() * cool[pow] / tall
                     if (new < 0) new = 0
                     fire[y, x] = new
